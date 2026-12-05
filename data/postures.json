@@ -1,0 +1,29 @@
+[
+  {
+    "id": "posture.aggressive",
+    "name": "Agressivo",
+    "detectionTiles": 8,
+    "initiatesCombat": "always",
+    "protectsAllies": true,
+    "autoChaseTiles": 12,
+    "autoRetreat": { "kind": "hp_percent", "value": 15 }
+  },
+  {
+    "id": "posture.defensive",
+    "name": "Defensivo",
+    "detectionTiles": 6,
+    "initiatesCombat": "immediate_threat",
+    "protectsAllies": true,
+    "autoChaseTiles": 4,
+    "autoRetreat": { "kind": "hp_percent", "value": 25 }
+  },
+  {
+    "id": "posture.passive",
+    "name": "Passivo",
+    "detectionTiles": 6,
+    "initiatesCombat": "never",
+    "protectsAllies": false,
+    "autoChaseTiles": 0,
+    "autoRetreat": { "kind": "threat_detected" }
+  }
+]

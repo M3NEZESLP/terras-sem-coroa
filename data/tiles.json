@@ -1,0 +1,7 @@
+[
+  { "id": "tile.grass", "name": "Grama", "color": "#4f7a3a", "walkable": true },
+  { "id": "tile.dirt_road", "name": "Estrada de terra", "color": "#8a6a43", "walkable": true },
+  { "id": "tile.forest", "name": "Floresta", "color": "#2d4f2a", "walkable": true },
+  { "id": "tile.stone_ruin", "name": "Ruína de pedra", "color": "#6d6a75", "walkable": false },
+  { "id": "tile.water", "name": "Água", "color": "#2f5d7c", "walkable": false }
+]
