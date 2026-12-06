@@ -1,0 +1,16 @@
+[
+  { "id": "teste.aren", "name": "Aren", "attributes": { "for": 8, "agi": 5, "vig": 8, "men": 4 },
+    "armorId": "armadura.couro", "weaponId": "arma.espada_ferro", "shieldId": "escudo.madeira",
+    "abilities": ["habilidade.golpe_pesado", "habilidade.postura_de_ferro", "habilidade.impacto_atordoante"],
+    "appearance": { "raceId": "raca.humano", "skinColorId": "cor.pele_media", "eyesId": "olhos.firme", "hairId": "cabelo.topete",
+      "hairColorId": "cor.cabelo_castanho", "clothColorId": "cor.tecido_azul", "headgearId": null, "headgearColorId": null, "insigniaId": null } },
+  { "id": "teste.lysa", "name": "Lysa", "attributes": { "for": 5, "agi": 8, "vig": 5, "men": 4 },
+    "armorId": "roupa.comum", "weaponId": "arma.arco_simples", "shieldId": null, "abilities": [],
+    "appearance": { "raceId": "raca.sylvari", "skinColorId": "cor.pele_sylvari_folha", "eyesId": "olhos.amendoado", "hairId": "cabelo.longo",
+      "hairColorId": "cor.cabelo_loiro", "clothColorId": "cor.tecido_verde", "headgearId": null, "headgearColorId": null, "insigniaId": null } },
+  { "id": "teste.miran", "name": "Miran", "attributes": { "for": 4, "agi": 5, "vig": 4, "men": 8 },
+    "armorId": "roupa.comum", "weaponId": "arma.cajado_madeira", "shieldId": null,
+    "abilities": ["habilidade.projetil_flamejante", "habilidade.lanca_glacial", "habilidade.toque_restaurador"],
+    "appearance": { "raceId": "raca.humano", "skinColorId": "cor.pele_clara", "eyesId": "olhos.calmo", "hairId": "cabelo.coque",
+      "hairColorId": "cor.cabelo_grisalho", "clothColorId": "cor.tecido_roxo", "headgearId": "cabeca.capuz_pontudo", "headgearColorId": "cor.tecido_roxo", "insigniaId": null } }
+]

@@ -4,10 +4,9 @@ import { GameClock, type GameSpeed } from './core/clock';
 import { gridFromMap } from './core/grid';
 import { Simulation, TICK_RATE, type SimOptions } from './core/simulation';
 import { DEFAULT_APPEARANCE, type Entity, type WorldState } from './core/world';
-import { createNewWorld, E1_NPCS } from './core/worldgen';
+import { createNewWorld, createTechnicalWorld, E2_NPCS } from './core/worldgen';
 import { loadContent } from './data/content';
 import { IndexedDbStorage, MemoryStorage, type KeyValueStorage } from './platform/storage';
-import { assetList, CharacterArt, loadImages } from './render/character/charArt';
 import { GameScene, PIXEL_RATIO } from './render/GameScene';
 import { SaveManager, type SaveSlot } from './save/saveManager';
 import { openCreator } from './ui/creator';
@@ -28,9 +27,6 @@ async function start(): Promise<void> {
     },
   };
 
-  const images = await loadImages(`${import.meta.env.BASE_URL}assets/char/`, assetList(content.appearance));
-  const art = new CharacterArt(images, content.appearance, content.items);
-
   let storage: KeyValueStorage;
   try {
     storage = new IndexedDbStorage();
@@ -48,15 +44,16 @@ async function start(): Promise<void> {
   /** Aparência com ID que não existe mais volta para a padrão (nunca trava o jogo). */
   const repair = (world: WorldState): WorldState => {
     for (const e of Object.values(world.entities)) {
-      if (appearanceErrors(e.appearance, content.appearance, true).length > 0) e.appearance = { ...DEFAULT_APPEARANCE };
+      if (appearanceErrors(e.appearance, content.appearance).length > 0) e.appearance = { ...DEFAULT_APPEARANCE };
     }
     return world;
   };
-  const player = (): Entity | undefined => Object.values(sim.world.entities).find((e) => e.kind === 'player');
-
-  const PIXEL_KEY = 'tsc.visual.pixel';
-  let pixelOn = true;
-  try { pixelOn = localStorage.getItem(PIXEL_KEY) !== '0'; } catch { /* sem armazenamento: usa o padrão */ }
+  /** Personagem que recebe as ordens: o selecionado (cenário técnico) ou o do jogador. */
+  let selectedId: string | null = 'char.player';
+  const player = (): Entity | undefined =>
+    (selectedId ? sim.world.entities[selectedId] : undefined) ?? Object.values(sim.world.entities).find((e) => e.kind === 'player');
+  const technical = () => sim.world.scenario === 'tecnico';
+  const firstPlayable = (w: Readonly<WorldState>) => Object.values(w.entities).find((e) => e.kind === 'player')?.id ?? null;
   const hud = new Hud(
     {
       setSpeed: (speed) => setSpeed(speed),
@@ -65,13 +62,7 @@ async function start(): Promise<void> {
       attack: () => { const p = player(); if (p) sim.enqueue({ type: 'attack_visual', entityId: p.id }); },
       center: () => scene?.centerOnPlayer(),
       newGame: () => void newGame(),
-      pixelOn,
-      togglePixel: () => {
-        pixelOn = !pixelOn;
-        try { localStorage.setItem(PIXEL_KEY, pixelOn ? '1' : '0'); } catch { /* ignora */ }
-        scene?.setPixelMode(pixelOn);
-        return pixelOn;
-      },
+      toggleTechnical: () => void toggleTechnical(),
     },
     __GAME_VERSION__,
   );
@@ -82,6 +73,10 @@ async function start(): Promise<void> {
   }
 
   async function doSave(slot: SaveSlot, announce: boolean): Promise<void> {
+    if (technical()) {
+      if (announce) hud.toast('Cenário técnico não é salvo (a partida normal continua intacta)', 2600);
+      return;
+    }
     if (saving) return;
     saving = true;
     try {
@@ -101,19 +96,23 @@ async function start(): Promise<void> {
       return;
     }
     sim = new Simulation(repair(result.world), simOptions);
+    selectedId = firstPlayable(sim.world);
+    hud.setTechnical(false);
     setSpeed(0);
     scene?.centerOnPlayer();
     hud.toast(result.source === 'previous' ? 'Save atual estava corrompido. Carregado o anterior.' : 'Jogo carregado (pausado)', 2500);
   }
 
-  async function createWorld(initial = DEFAULT_APPEARANCE): Promise<Simulation> {
-    const choice = await openCreator(art, content.appearance, content.items, initial);
+  async function createWorld(): Promise<Simulation> {
+    const current = sim ? sim.world.entities['char.player'] : undefined;
+    const choice = await openCreator(content.appearance, content.items, content.classes,
+      current ? { appearance: current.appearance, classId: current.originClassId } : undefined);
     const world = createNewWorld({
       seed: (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0,
       mapId: map.id,
       grid,
-      player: { name: choice.name, appearance: choice.appearance, loadout: choice.loadout },
-      npcArchetypes: E1_NPCS,
+      player: { name: choice.name, appearance: choice.appearance, classId: choice.classId },
+      npcArchetypes: E2_NPCS,
       content,
     });
     return new Simulation(world, simOptions);
@@ -123,7 +122,9 @@ async function start(): Promise<void> {
     const before = clock.speed;
     setSpeed(0);
     try {
-      sim = await createWorld(player()?.appearance ?? DEFAULT_APPEARANCE);
+      sim = await createWorld();
+      selectedId = 'char.player';
+      hud.setTechnical(false);
       setSpeed(1);
       scene?.centerOnPlayer();
       hud.toast('Novo jogo. O save antigo só é trocado quando você salvar.', 2600);
@@ -132,10 +133,34 @@ async function start(): Promise<void> {
     }
   }
 
+  /** Cenário técnico (TSC-MEC-04 item 8): separado da partida normal e nunca salvo. */
+  let normalBeforeTech: Simulation | null = null;
+  async function toggleTechnical(): Promise<void> {
+    if (technical()) {
+      sim = normalBeforeTech ?? sim;
+      normalBeforeTech = null;
+      selectedId = firstPlayable(sim.world);
+      hud.setTechnical(false);
+      setSpeed(0);
+      scene?.centerOnPlayer();
+      hud.toast('De volta à partida (pausada)');
+      return;
+    }
+    await doSave('auto', false);
+    normalBeforeTech = sim;
+    sim = new Simulation(createTechnicalWorld({ seed: 777, mapId: map.id, grid, content }), simOptions);
+    selectedId = firstPlayable(sim.world);
+    hud.setTechnical(true);
+    setSpeed(1);
+    scene?.centerOnPlayer();
+    hud.toast('Cenário técnico: toque em Aren, Lysa ou Miran para escolher quem recebe as ordens', 3500);
+  }
+
   // Continua de onde parou, se houver save; senão, cria o personagem.
   const latest = await saves.loadLatest();
   if (latest) {
     sim = new Simulation(repair(latest.world), simOptions);
+    selectedId = firstPlayable(sim.world);
     setSpeed(0);
     hud.toast('Jogo continuado do último save (pausado)', 2500);
   } else {
@@ -159,7 +184,9 @@ async function start(): Promise<void> {
     clock,
     map,
     tiles: content.tiles,
-    art,
+    appearance: content.appearance,
+    items: content.items,
+    getSelectedId: () => selectedId,
     onTicks: (ticks) => {
       for (let i = 0; i < ticks; i++) {
         sim.step();
@@ -168,16 +195,27 @@ async function start(): Promise<void> {
       hud.setClock(sim.tick, sim.timeSeconds);
       const p = player();
       if (sim.pendingCommands.length > 0) hud.setIntent('Ordem na fila: aplicada quando o tempo voltar a correr');
-      else if (p?.action) hud.setIntent('Golpe (só visual nesta etapa)');
+      else if (p?.action) hud.setIntent('Golpe (só visual; o combate chega na E3)');
       else if (p?.target) hud.setIntent('Andando até o destino');
-      else hud.setIntent('Toque para andar · arraste para mover a câmera · pinça para zoom');
+      else hud.setIntent(technical() ? `${p?.name ?? ''}: toque para andar · toque no grupo para trocar` : 'Toque para andar · arraste para mover a câmera · pinça para zoom');
     },
-    onTapTile: (x, y) => {
+    onTapTile: (x, y, exactX, exactY) => {
+      // No cenário técnico, tocar num personagem do grupo escolhe quem recebe as ordens.
+      if (technical()) {
+        const hit = Object.values(sim.world.entities)
+          .filter((e) => e.kind === 'player')
+          .map((e) => ({ e, d: Math.hypot(e.pos.x - exactX, e.pos.y - exactY) }))
+          .sort((m, n) => m.d - n.d)[0];
+        if (hit && hit.d < 0.75) {
+          selectedId = hit.e.id;
+          hud.toast(`${hit.e.name} selecionado`, 1200);
+          return;
+        }
+      }
       const p = player();
       if (p) sim.enqueue({ type: 'move', entityId: p.id, x, y });
     },
   });
-  scene.setPixelMode(pixelOn);
 
   // A tela do celular tem mais pixels que o tamanho em CSS: o jogo desenha na densidade real
   // (PIXEL_RATIO) e é mostrado reduzido, para não ficar embaçado.

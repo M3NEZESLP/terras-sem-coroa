@@ -1,0 +1,8 @@
+[
+  { "id": "habilidade.golpe_pesado", "name": "Golpe Pesado", "concept": "heavy_strike" },
+  { "id": "habilidade.postura_de_ferro", "name": "Postura de Ferro", "concept": "iron_stance" },
+  { "id": "habilidade.projetil_flamejante", "name": "Projétil Flamejante", "concept": "flame_bolt" },
+  { "id": "habilidade.lanca_glacial", "name": "Lança Glacial", "concept": "frost_lance" },
+  { "id": "habilidade.impacto_atordoante", "name": "Impacto Atordoante", "concept": "stunning_impact" },
+  { "id": "habilidade.toque_restaurador", "name": "Toque Restaurador", "concept": "restoring_touch" }
+]

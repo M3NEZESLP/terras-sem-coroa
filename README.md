@@ -1,12 +1,12 @@
 # Terras Sem Coroa
 
-RPG sandbox de fantasia da **M3 Games**: top-down, pixel art e combate autônomo, inspirado na liberdade de Kenshi.
+RPG sandbox de fantasia da **M3 Games**: top-down, personagens chibi desenhados por código e combate autônomo, inspirado na liberdade de Kenshi. Sem protagonista nem campanha: você cria seu personagem e faz sua própria história.
 
 **Jogar (versão de teste):** https://m3nezeslp.github.io/terras-sem-coroa/
 
 ## Situação
 
-Marco 1, etapa **E1 — Primeira versão jogável**: criação de personagem, personagens modulares animados, movimento por toque com caminho, câmera com arrastar e pinça, NPCs sorteados por tipo e golpe visual. O combate de verdade chega na E2.
+Marco 1, etapa **E2 — Personagens e Criação**: criação de personagem (nome, 4 raças, 3 classes iniciais, aparência), personagens desenhados por código com a proteção equipada visível, NPCs sorteados por tipo/raça/potência e cenário técnico com Aren, Lysa e Miran. O combate de verdade chega na E3.
 
 ## Tecnologia
 
@@ -19,8 +19,7 @@ src/ui/        interface em HTML/CSS
 src/save/      salvamento versionado
 src/schemas/   esquemas e validador de dados
 src/platform/  armazenamento (IndexedDB)
-data/          conteúdo do jogo em JSON (aparência, itens, tipos de NPC, movimentos)
-public/assets/ imagens das peças dos personagens
+data/          conteúdo do jogo em JSON (aparência, raças, itens, classes, tipos de NPC)
 tests/         testes automáticos
 ```
 

@@ -54,19 +54,41 @@ describe('Validador', () => {
   });
 });
 
-describe('Validador da E1', () => {
-  const base = () => structuredClone(rawContent) as RawContent & { archetypes: { id: string; outfits: string[]; weapons: string[]; shields: string[] }[] };
+describe('Validador da E1/E2', () => {
+  const base = () => structuredClone(rawContent) as RawContent & {
+    archetypes: { id: string; armors: string[]; weapons: string[]; shields: string[]; races: Record<string, number> }[];
+    classes: { id: string; shieldId: string | null; weaponId: string | null; attributes: { for: number } | null }[];
+    appearance: { races: { skins: string[] }[] };
+  };
 
-  it('acusa roupa inexistente num tipo de NPC', () => {
+  it('acusa proteção inexistente num tipo de NPC', () => {
     const raw = base();
-    raw.archetypes[0]!.outfits.push('visual.nao_existe');
-    expect(validateContent(raw).errors.join()).toMatch(/não existe/);
+    raw.archetypes[0]!.armors.push('armadura.nao_existe');
+    expect(validateContent(raw).errors.join()).toMatch(/proteção de tronco/);
   });
 
-  it('acusa escudo junto com arma de duas mãos', () => {
+  it('acusa raça inexistente num tipo de NPC', () => {
     const raw = base();
-    raw.archetypes[0]!.weapons = ['arma.arco_simples'];
-    raw.archetypes[0]!.shields = ['escudo.madeira'];
+    raw.archetypes[0]!.races['raca.nao_existe'] = 1;
+    expect(validateContent(raw).errors.join()).toMatch(/raça "raca.nao_existe"/);
+  });
+
+  it('acusa escudo junto com arma de duas mãos numa classe', () => {
+    const raw = base();
+    const mago = raw.classes.find((c) => c.id === 'classe.mago')!;
+    mago.shieldId = 'escudo.madeira';
     expect(validateContent(raw).errors.join()).toMatch(/duas mãos/);
+  });
+
+  it('acusa classe de criação que não soma 24 pontos (TSC-MEC-04)', () => {
+    const raw = base();
+    raw.classes.find((c) => c.id === 'classe.guerreiro')!.attributes!.for = 9;
+    expect(validateContent(raw).errors.join()).toMatch(/somam 25/);
+  });
+
+  it('acusa pele que não existe numa raça', () => {
+    const raw = base();
+    raw.appearance.races[0]!.skins.push('cor.tecido_azul');
+    expect(validateContent(raw).errors.join()).toMatch(/não é uma cor de pele/);
   });
 });

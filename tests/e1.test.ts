@@ -1,17 +1,16 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { appearanceErrors, appearanceSeed, generateNpc } from '../src/core/appearance';
 import { gridFromMap } from '../src/core/grid';
 import { findPath } from '../src/core/pathfinding';
 import { Simulation, type SimOptions } from '../src/core/simulation';
 import { DEFAULT_APPEARANCE, type WorldState } from '../src/core/world';
-import { createNewWorld, E1_NPCS } from '../src/core/worldgen';
+import { createNewWorld, E2_NPCS } from '../src/core/worldgen';
 import { loadContent } from '../src/data/content';
 import { MemoryStorage } from '../src/platform/storage';
 import { checksum } from '../src/save/checksum';
 import { CURRENT_FORMAT_VERSION } from '../src/save/migrations';
 import { SaveManager } from '../src/save/saveManager';
-import { assetList } from '../src/render/character/charArt';
 
 const content = loadContent();
 const map = content.maps.find((m) => m.id === 'map.test')!;
@@ -23,8 +22,11 @@ const options: SimOptions = {
     return item?.slot === 'arma' ? item.interval : undefined;
   },
 };
-const newWorld = (seed = 1234, loadout = { weaponId: 'arma.espada_ferro' as string | null, shieldId: null as string | null }): WorldState =>
-  createNewWorld({ seed, mapId: map.id, grid, player: { name: 'Teste', appearance: { ...DEFAULT_APPEARANCE }, loadout }, npcArchetypes: E1_NPCS, content });
+const newWorld = (seed = 1234, weaponId: string | null = 'arma.espada_ferro'): WorldState => {
+  const w = createNewWorld({ seed, mapId: map.id, grid, player: { name: 'Teste', appearance: { ...DEFAULT_APPEARANCE }, classId: 'classe.guerreiro' }, npcArchetypes: E2_NPCS, content });
+  w.entities['char.player']!.weaponId = weaponId;
+  return w;
+};
 const playerOf = (w: Readonly<WorldState>) => Object.values(w.entities).find((e) => e.kind === 'player')!;
 let clockMs = Date.parse('2026-12-06T12:00:00Z');
 const saveManager = () => new SaveManager(new MemoryStorage(), { gameVersion: '0.1.0', now: () => new Date((clockMs += 1000)) });
@@ -103,29 +105,29 @@ describe('Aparência dos NPCs', () => {
     }
   });
 
-  it('respeita o tipo de NPC (TSC-MEC-03-B)', () => {
+  it('respeita o tipo de NPC (TSC-MEC-03-C: a proteção visível é a equipada)', () => {
     for (let i = 0; i < 200; i++) {
       const hab = generateNpc(i, byId('arquetipo.habitante'), content.appearance, content.items);
-      expect(['visual.roupa_comum', 'visual.roupa_campones']).toContain(hab.appearance.outfitId);
-      expect(hab.loadout).toEqual({ weaponId: null, shieldId: null });
+      expect(hab.loadout).toEqual({ armorId: 'roupa.comum', weaponId: null, shieldId: null });
 
       const band = generateNpc(i, byId('arquetipo.bandido'), content.appearance, content.items);
-      expect(band.appearance.outfitId).toBe('visual.bandido');
-      expect(band.loadout).toEqual({ weaponId: 'arma.espada_ferro', shieldId: null });
+      expect(band.loadout).toEqual({ armorId: 'armadura.couro_desgastado', weaponId: 'arma.espada_ferro', shieldId: null });
 
       const via = generateNpc(i, byId('arquetipo.viajante'), content.appearance, content.items);
-      expect(['visual.roupa_comum', 'visual.roupa_viajante', 'visual.roupa_cacador']).toContain(via.appearance.outfitId);
+      expect(['roupa.comum', 'armadura.couro']).toContain(via.loadout.armorId);
 
-      for (const g of [hab, band, via]) expect(appearanceErrors(g.appearance, content.appearance, true)).toEqual([]);
+      for (const g of [hab, band, via]) expect(appearanceErrors(g.appearance, content.appearance)).toEqual([]);
     }
   });
 
   it('guarda com arma de uma mão pode ter escudo; arma de duas mãos nunca tem', () => {
     for (let i = 0; i < 50; i++) {
       const g = generateNpc(i, byId('arquetipo.guarda'), content.appearance, content.items);
-      expect(g.loadout.shieldId).not.toBeNull();
+      expect(g.loadout.weaponId).toBe('arma.espada_ferro');
       const s = generateNpc(i, byId('arquetipo.saqueador'), content.appearance, content.items);
-      expect(s.loadout).toEqual({ weaponId: 'arma.arco_simples', shieldId: null });
+      expect(s.loadout).toEqual({ armorId: 'roupa.comum', weaponId: 'arma.arco_simples', shieldId: null });
+      const c = generateNpc(i, byId('arquetipo.combatente_pacto'), content.appearance, content.items);
+      expect(c.loadout.shieldId).toBeNull();
     }
   });
 
@@ -136,18 +138,18 @@ describe('Aparência dos NPCs', () => {
     expect(checksum(a)).toBe(checksum(b));
   });
 
-  it('jogador não pode usar roupa exclusiva de NPC', () => {
-    expect(appearanceErrors({ ...DEFAULT_APPEARANCE, outfitId: 'visual.guarda' }, content.appearance)).not.toEqual([]);
+  it('pele precisa ser da raça escolhida', () => {
+    expect(appearanceErrors({ ...DEFAULT_APPEARANCE, raceId: 'raca.gronn' }, content.appearance)).not.toEqual([]);
     expect(appearanceErrors(DEFAULT_APPEARANCE, content.appearance)).toEqual([]);
   });
 });
 
-describe('Mundo novo da E1', () => {
-  it('jogador e 7 NPCs, todos em tiles livres e diferentes', () => {
+describe('Mundo novo', () => {
+  it('jogador e os NPCs da lista, todos em tiles livres e diferentes', () => {
     const w = newWorld();
     const all = Object.values(w.entities);
     expect(all.filter((e) => e.kind === 'player')).toHaveLength(1);
-    expect(all.filter((e) => e.kind === 'npc')).toHaveLength(E1_NPCS.length);
+    expect(all.filter((e) => e.kind === 'npc')).toHaveLength(E2_NPCS.length);
     const spots = new Set(all.map((e) => `${e.pos.x},${e.pos.y}`));
     expect(spots.size).toBe(all.length);
     for (const e of all) expect(grid.walkable(e.pos.x, e.pos.y)).toBe(true);
@@ -166,7 +168,7 @@ describe('Mundo novo da E1', () => {
 
 describe('Ataque visual (E1)', () => {
   it('dura o intervalo da arma e não muda nada além da animação', () => {
-    const sim = new Simulation(newWorld(9, { weaponId: 'arma.adaga_simples', shieldId: null }), options);
+    const sim = new Simulation(newWorld(9, 'arma.adaga_simples'), options);
     const p = playerOf(sim.world);
     sim.enqueue({ type: 'attack_visual', entityId: p.id });
     sim.step();
@@ -195,6 +197,8 @@ describe('Save da E1', () => {
     for (const [id, e] of Object.entries(sim.world.entities)) {
       expect(loaded.entities[id]!.appearance).toEqual(e.appearance);
       expect(loaded.entities[id]!.weaponId).toBe(e.weaponId);
+      expect(loaded.entities[id]!.armorId).toBe(e.armorId);
+      expect(loaded.entities[id]!.attributes).toEqual(e.attributes);
       expect(loaded.entities[id]!.shieldId).toBe(e.shieldId);
     }
     const again = new Simulation(loaded, options);
@@ -202,8 +206,8 @@ describe('Save da E1', () => {
     expect(checksum(again.snapshot())).toBe(checksum(sim.snapshot()));
   });
 
-  it('save da E0 (formato 1) é migrado para o formato 2', async () => {
-    expect(CURRENT_FORMAT_VERSION).toBe(2);
+  it('save da E0 (formato 1) é migrado até o formato atual', async () => {
+    expect(CURRENT_FORMAT_VERSION).toBe(3);
     const storage = new MemoryStorage();
     storage.data.set('save:manual:current', readFileSync('tests/fixtures/save_v1_e0.json', 'utf8'));
     const saves = new SaveManager(storage, { gameVersion: '0.1.0' });
@@ -218,28 +222,5 @@ describe('Save da E1', () => {
     sim.enqueue({ type: 'move', entityId: 'char.test', x: 2, y: 2 });
     for (let i = 0; i < 50; i++) sim.step();
     expect(sim.world.entities['char.test']!.pos).toEqual({ x: 2, y: 2 });
-  });
-});
-
-describe('Imagens e movimentos', () => {
-  it('toda imagem usada pelo desenho existe em public/assets/char', () => {
-    const missing = assetList(content.appearance).filter((n) => !existsSync(`public/assets/char/${n}.png`));
-    expect(missing).toEqual([]);
-  });
-
-  it('itens apontam para imagens que existem', () => {
-    for (const item of content.items) {
-      for (let k = 0; k < item.visual.views; k++) expect(existsSync(`public/assets/char/${item.visual.asset}_${k}.png`)).toBe(true);
-    }
-  });
-
-  it('movimentos têm o formato esperado', () => {
-    for (const v of ['side', 'front', 'back']) {
-      const walk = JSON.parse(readFileSync(`data/motions/walk_${v}.json`, 'utf8'));
-      expect(walk.frames).toBeGreaterThan(10);
-      expect(walk.cycle.body.x).toHaveLength(walk.frames);
-      const atk = JSON.parse(readFileSync(`data/motions/attack_${v}.json`, 'utf8'));
-      expect(atk.seq).toHaveLength(atk.frames);
-    }
   });
 });

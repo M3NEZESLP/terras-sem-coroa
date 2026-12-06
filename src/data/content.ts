@@ -5,10 +5,13 @@ import redirects from '../../data/redirects.json';
 import appearance from '../../data/appearance.json';
 import items from '../../data/items.json';
 import archetypes from '../../data/archetypes.json';
+import abilities from '../../data/abilities.json';
+import classes from '../../data/classes.json';
+import testChars from '../../data/testchars.json';
 import { validateContent } from '../schemas/validate';
 import type { ContentBundle } from '../schemas/content';
 
-export const rawContent = { tiles, postures, maps: [testMap], redirects, appearance, items, archetypes };
+export const rawContent = { tiles, postures, maps: [testMap], redirects, appearance, items, archetypes, abilities, classes, testChars };
 
 /** Carrega e valida o conteúdo. Com erro, o jogo não inicia e mostra a lista. */
 export function loadContent(): ContentBundle {

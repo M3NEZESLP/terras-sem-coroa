@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 0.2.0 — E2 Personagens e Criação (2026-12-06)
+
+- Personagens novos desenhados por código (estilo chibi, sem pernas, mãos flutuantes, contorno grosso): nítidos em qualquer zoom. Saíram as imagens do manequim antigo, os movimentos de vídeo e o modo pixel.
+- Tela de criação: nome, raça (Humano, Varkhan, Sylvari, Gronn), classe inicial (Guerreiro, Arqueiro, Mago, TSC-MEC-04), pele, olhos, cabelo, cores e peça de cabeça cosmética.
+- O tronco mostra a proteção equipada (roupa comum, couro desgastado, armadura de couro, cota de malha, TSC-MEC-03-C); a cor do tecido só pinta as partes de pano.
+- Insígnias das potências: faixa dourada vertical (Coroa Dourada) e faixa vermelha diagonal (Pacto das Terras Livres).
+- NPCs sorteados por tipo com raça, peça de cabeça e insígnia; guardas da Coroa e combatentes do Pacto no mapa.
+- Atributos, vida, mana e habilidades iniciais pelas fórmulas da TSC-MEC-01 (ainda sem combate).
+- Partida normal com 1 personagem; botão "Cenário técnico" com Aren, Lysa e Miran (toque para escolher quem recebe as ordens; nunca grava no save normal).
+- Save formato 3: saves da E1 são migrados (Humano, classe "Desconhecida", nada concedido) e uma cópia do original é guardada antes.
+- 20 testes novos (74 no total).
+
 ## 0.1.3 — Teste de visual pixel art (2026-12-06)
 
 - Novo botão "Visual: Pixel / Liso" (só visual, não entra no save; a escolha fica no navegador).

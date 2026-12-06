@@ -1,0 +1,20 @@
+[
+  { "id": "classe.guerreiro", "name": "Guerreiro", "selectable": true,
+    "summary": "Combate próximo, proteção e resistência.",
+    "attributes": { "for": 8, "agi": 5, "vig": 7, "men": 4 },
+    "armorId": "armadura.couro", "weaponId": "arma.espada_ferro", "shieldId": "escudo.madeira",
+    "abilities": ["habilidade.golpe_pesado", "habilidade.postura_de_ferro", "habilidade.impacto_atordoante"] },
+  { "id": "classe.arqueiro", "name": "Arqueiro", "selectable": true,
+    "summary": "Combate à distância, mobilidade e precisão.",
+    "attributes": { "for": 6, "agi": 8, "vig": 6, "men": 4 },
+    "armorId": "roupa.comum", "weaponId": "arma.arco_simples", "shieldId": null,
+    "abilities": [] },
+  { "id": "classe.mago", "name": "Mago", "selectable": true,
+    "summary": "Dano mágico, controle e recuperação.",
+    "attributes": { "for": 4, "agi": 6, "vig": 5, "men": 9 },
+    "armorId": "roupa.comum", "weaponId": "arma.cajado_madeira", "shieldId": null,
+    "abilities": ["habilidade.projetil_flamejante", "habilidade.lanca_glacial", "habilidade.toque_restaurador"] },
+  { "id": "classe.desconhecida", "name": "Desconhecida", "selectable": false,
+    "summary": "Origem de personagens anteriores à E2. Não aparece na criação.",
+    "attributes": null, "armorId": null, "weaponId": null, "shieldId": null, "abilities": [] }
+]

@@ -1,1 +1,16 @@
-{}
+{
+  "corpo.masculino": "raca.humano",
+  "corpo.feminino": "raca.humano",
+  "visual.roupa_comum": "roupa.comum",
+  "visual.roupa_campones": "roupa.comum",
+  "visual.saqueador": "roupa.comum",
+  "visual.roupa_viajante": "armadura.couro",
+  "visual.roupa_cacador": "armadura.couro",
+  "visual.bandido": "armadura.couro_desgastado",
+  "visual.guarda": "armadura.malha",
+  "cor.sapato_marrom": "cor.tecido_marrom",
+  "cor.sapato_escuro": "cor.tecido_escuro",
+  "cor.sapato_claro": "cor.tecido_creme",
+  "cor.sapato_preto": "cor.tecido_escuro",
+  "cor.sapato_cinza": "cor.tecido_cinza"
+}

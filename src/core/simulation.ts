@@ -3,7 +3,7 @@ import { EventBus } from './events';
 import { openGrid, type WalkGrid } from './grid';
 import { findPath } from './pathfinding';
 import { Rng, seedRng } from './rng';
-import { DEFAULT_APPEARANCE, type Entity, type Facing, type WorldState } from './world';
+import { DEFAULT_APPEARANCE, EMPTY_ABILITIES, type Entity, type Facing, type WorldState } from './world';
 
 /** Passos fixos da simulação. */
 export const TICK_RATE = 10;
@@ -194,11 +194,19 @@ export function createTestWorld(seed: number, mapWidth: number, mapHeight: numbe
         speed: 2.25,
         facing: 'front',
         appearance: { ...DEFAULT_APPEARANCE },
+        armorId: 'roupa.comum',
         weaponId: null,
         shieldId: null,
+        originClassId: null,
+        attributes: null,
+        hp: null,
+        mana: null,
+        abilities: EMPTY_ABILITIES(),
+        inventory: [],
         action: null,
         wander: null,
       },
     },
+    scenario: 'normal',
   };
 }

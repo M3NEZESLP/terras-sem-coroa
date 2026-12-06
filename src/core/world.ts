@@ -10,18 +10,38 @@ export interface Vec2 {
 export type Facing = 'front' | 'back' | 'left' | 'right';
 
 /**
- * Aparência: só IDs de dados (TSC-ART-02). Não dá atributos (TSC-MEC-03-B)
- * e nunca é sorteada de novo ao carregar.
+ * Aparência: só IDs de dados (TSC-DIR-03, TSC-MEC-03-C). Não dá atributos
+ * e nunca é sorteada de novo ao carregar. O tronco não fica aqui: ele mostra
+ * a proteção equipada (Entity.armorId).
  */
 export interface Appearance {
-  bodyId: string;
+  raceId: string;
   skinColorId: string;
   eyesId: string;
   hairId: string | null;
   hairColorId: string;
-  outfitId: string | null;
+  /** Cor do tecido: pinta só as partes de pano, nunca metal ou couro. */
   clothColorId: string;
-  shoeColorId: string;
+  /** Peça de cabeça cosmética (capuz, chapéu, faixa, elmo). */
+  headgearId: string | null;
+  headgearColorId: string | null;
+  /** Faixa de potência desenhada sobre qualquer proteção. */
+  insigniaId: string | null;
+}
+
+/** Atributos fundamentais (TSC-MEC-01). */
+export interface Attributes {
+  for: number;
+  agi: number;
+  vig: number;
+  men: number;
+}
+
+export interface AbilitySlots {
+  /** Habilidades que o personagem conhece. */
+  known: string[];
+  /** Três espaços equipáveis (null = vazio). */
+  equipped: (string | null)[];
 }
 
 /** Ação só visual na E1 (sem dano). O combate de verdade chega na E2. */
@@ -57,8 +77,19 @@ export interface Entity {
   speed: number;
   facing: Facing;
   appearance: Appearance;
+  /** Proteção do tronco equipada (ela é o que aparece no corpo). */
+  armorId: string | null;
   weaponId: string | null;
   shieldId: string | null;
+  /** Classe de origem (TSC-MEC-04). Só registro; nunca limita nada. */
+  originClassId: string | null;
+  /** Atributos atuais. null = personagem anterior à E2 (ainda sem atributos). */
+  attributes: Attributes | null;
+  hp: number | null;
+  mana: number | null;
+  abilities: AbilitySlots;
+  /** IDs de itens carregados (16 espaços na TSC-MEC-01). */
+  inventory: string[];
   action: VisualAction | null;
   wander: Wander | null;
 }
@@ -76,16 +107,21 @@ export interface WorldState {
   tick: number;
   rng: RngState;
   entities: Record<string, Entity>;
+  /** Partida normal ou cenário técnico de testes (este nunca grava no save normal). */
+  scenario: 'normal' | 'tecnico';
 }
 
-/** Aparência padrão (manequim vestido com roupa comum). */
+/** Aparência padrão (humano com cabelo e olhos simples). */
 export const DEFAULT_APPEARANCE: Appearance = {
-  bodyId: 'corpo.masculino',
+  raceId: 'raca.humano',
   skinColorId: 'cor.pele_media',
   eyesId: 'olhos.oval',
   hairId: 'cabelo.topete',
   hairColorId: 'cor.cabelo_castanho',
-  outfitId: 'visual.roupa_comum',
   clothColorId: 'cor.tecido_marrom',
-  shoeColorId: 'cor.sapato_marrom',
+  headgearId: null,
+  headgearColorId: null,
+  insigniaId: null,
 };
+
+export const EMPTY_ABILITIES = (): AbilitySlots => ({ known: [], equipped: [null, null, null] });

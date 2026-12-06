@@ -32,6 +32,8 @@ export interface LoadResult {
 }
 
 const key = (slot: SaveSlot, kind: 'current' | 'previous' | 'tmp') => `save:${slot}:${kind}`;
+/** Cópia intacta de um save de formato antigo, guardada antes da primeira migração. */
+export const backupKey = (slot: SaveSlot, formatVersion: number) => `save:${slot}:backup_v${formatVersion}`;
 
 export interface SaveManagerOptions {
   gameVersion: string;
@@ -92,6 +94,7 @@ export class SaveManager {
       if (text === null) continue;
       try {
         const envelope = this.decode(text);
+        await this.backupOldFormat(slot, text);
         return {
           slot,
           source,
@@ -112,6 +115,21 @@ export class SaveManager {
     const valid = results.filter((r): r is LoadResult => r !== null);
     valid.sort((a, b) => (a.savedAt < b.savedAt ? 1 : -1));
     return valid[0] ?? null;
+  }
+
+  /**
+   * Antes de usar um save migrado, guarda uma cópia do original (se ainda não houver).
+   * A migração só roda depois que o save original passou pela conferência do checksum.
+   */
+  private async backupOldFormat(slot: SaveSlot, text: string): Promise<void> {
+    const version = (JSON.parse(text) as { formatVersion?: number }).formatVersion;
+    if (typeof version !== 'number' || version >= CURRENT_FORMAT_VERSION) return;
+    const k = backupKey(slot, version);
+    try {
+      if ((await this.storage.get(k)) === null) await this.storage.put(k, text);
+    } catch {
+      // sem espaço para a cópia: o original continua em "atual"/"anterior" até o próximo save
+    }
   }
 
   private isValid(text: string): boolean {
@@ -142,16 +160,22 @@ export function applyRedirects(world: WorldState, redirects: Redirects): void {
   for (const entity of Object.values(world.entities)) {
     entity.postureId = r(entity.postureId);
     entity.archetypeId = rn(entity.archetypeId);
+    entity.armorId = rn(entity.armorId);
     entity.weaponId = rn(entity.weaponId);
     entity.shieldId = rn(entity.shieldId);
+    entity.originClassId = rn(entity.originClassId);
+    entity.inventory = entity.inventory.map(r);
+    entity.abilities.known = entity.abilities.known.map(r);
+    entity.abilities.equipped = entity.abilities.equipped.map(rn);
     const a = entity.appearance;
-    a.bodyId = r(a.bodyId);
+    a.raceId = r(a.raceId);
     a.skinColorId = r(a.skinColorId);
     a.eyesId = r(a.eyesId);
     a.hairId = rn(a.hairId);
     a.hairColorId = r(a.hairColorId);
-    a.outfitId = rn(a.outfitId);
     a.clothColorId = r(a.clothColorId);
-    a.shoeColorId = r(a.shoeColorId);
+    a.headgearId = rn(a.headgearId);
+    a.headgearColorId = rn(a.headgearColorId);
+    a.insigniaId = rn(a.insigniaId);
   }
 }

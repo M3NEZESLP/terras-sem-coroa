@@ -1,41 +1,62 @@
 {
-  "bodies": [
-    { "id": "corpo.masculino", "name": "Masculino", "head": "base_head_m" },
-    { "id": "corpo.feminino", "name": "Feminino", "head": "base_head_f" }
+  "races": [
+    { "id": "raca.humano", "name": "Humano", "trait": "nenhum", "heightMin": 0.95, "heightMax": 1.05,
+      "skins": ["cor.pele_clara", "cor.pele_media", "cor.pele_morena", "cor.pele_escura"] },
+    { "id": "raca.varkhan", "name": "Varkhan", "trait": "chifres", "heightMin": 1.05, "heightMax": 1.15,
+      "skins": ["cor.pele_varkhan_rosada", "cor.pele_varkhan_vermelha", "cor.pele_varkhan_vinho", "cor.pele_varkhan_cobre"] },
+    { "id": "raca.sylvari", "name": "Sylvari", "trait": "orelhas", "heightMin": 0.95, "heightMax": 1.10,
+      "skins": ["cor.pele_sylvari_nevoa", "cor.pele_sylvari_folha", "cor.pele_sylvari_lago", "cor.pele_sylvari_sombra"] },
+    { "id": "raca.gronn", "name": "Gronn", "trait": "presas", "heightMin": 0.90, "heightMax": 1.00,
+      "skins": ["cor.pele_gronn_musgo", "cor.pele_gronn_oliva", "cor.pele_gronn_floresta", "cor.pele_gronn_pedra"] }
   ],
   "eyes": [
-    { "id": "olhos.redondo", "name": "Redondo", "asset": "olhos_redondo" },
-    { "id": "olhos.oval", "name": "Oval", "asset": "olhos_oval" },
-    { "id": "olhos.amendoado", "name": "Amendoado", "asset": "olhos_amendoado" },
-    { "id": "olhos.calmo", "name": "Calmo", "asset": "olhos_calmo" },
-    { "id": "olhos.firme", "name": "Firme", "asset": "olhos_firme" }
+    { "id": "olhos.redondo", "name": "Redondo", "shape": "redondo" },
+    { "id": "olhos.oval", "name": "Oval", "shape": "oval" },
+    { "id": "olhos.amendoado", "name": "Amendoado", "shape": "amendoado" },
+    { "id": "olhos.calmo", "name": "Calmo", "shape": "calmo" },
+    { "id": "olhos.firme", "name": "Firme", "shape": "firme" }
   ],
   "hair": [
-    { "id": "cabelo.baguncado", "name": "Bagunçado", "asset": "cabelo_baguncado" },
-    { "id": "cabelo.topete", "name": "Topete", "asset": "cabelo_topete" },
-    { "id": "cabelo.coque", "name": "Coque", "asset": "cabelo_coque" },
-    { "id": "cabelo.franja", "name": "Franja", "asset": "cabelo_franja" },
-    { "id": "cabelo.longo", "name": "Longo", "asset": "cabelo_longo" }
+    { "id": "cabelo.topete", "name": "Topete", "shape": "topete" },
+    { "id": "cabelo.baguncado", "name": "Bagunçado", "shape": "baguncado" },
+    { "id": "cabelo.franja", "name": "Franja", "shape": "franja" },
+    { "id": "cabelo.coque", "name": "Coque", "shape": "coque" },
+    { "id": "cabelo.longo", "name": "Longo", "shape": "longo" }
   ],
-  "outfits": [
-    { "id": "visual.roupa_comum", "name": "Comum", "asset": "roupa_comum", "dyeable": true, "exclusive": false },
-    { "id": "visual.roupa_campones", "name": "Camponês", "asset": "roupa_campones", "dyeable": true, "exclusive": false },
-    { "id": "visual.roupa_viajante", "name": "Viajante", "asset": "roupa_viajante", "dyeable": true, "exclusive": false },
-    { "id": "visual.roupa_cacador", "name": "Caçador", "asset": "roupa_cacador", "dyeable": true, "exclusive": false },
-    { "id": "visual.bandido", "name": "Bandido", "asset": "roupa_couro_desgastado", "dyeable": false, "exclusive": true },
-    { "id": "visual.saqueador", "name": "Saqueador", "asset": "roupa_cacador", "dyeable": true, "exclusive": true },
-    { "id": "visual.guarda", "name": "Guarda", "asset": "roupa_malha", "dyeable": false, "exclusive": true }
+  "headgear": [
+    { "id": "cabeca.capuz", "name": "Capuz", "shape": "capuz", "hidesHair": true },
+    { "id": "cabeca.capuz_pontudo", "name": "Capuz pontudo", "shape": "capuz_pontudo", "hidesHair": true },
+    { "id": "cabeca.chapeu", "name": "Chapéu de aba", "shape": "chapeu", "hidesHair": false },
+    { "id": "cabeca.faixa", "name": "Faixa", "shape": "faixa", "hidesHair": false },
+    { "id": "cabeca.elmo", "name": "Elmo", "shape": "elmo", "hidesHair": true }
+  ],
+  "insignias": [
+    { "id": "insignia.coroa", "name": "Faixa dourada (Coroa Dourada)", "shape": "vertical", "hex": "#d8b44a" },
+    { "id": "insignia.pacto", "name": "Faixa vermelha (Pacto das Terras Livres)", "shape": "diagonal", "hex": "#b83d3d" }
   ],
   "colors": [
-    { "id": "cor.pele_clara", "group": "pele", "name": "Clara", "hex": "#f6c9a0" },
-    { "id": "cor.pele_media", "group": "pele", "name": "Média", "hex": "#e6a97a" },
-    { "id": "cor.pele_morena", "group": "pele", "name": "Morena", "hex": "#b9784c" },
-    { "id": "cor.pele_escura", "group": "pele", "name": "Escura", "hex": "#7a4a2e" },
+    { "id": "cor.pele_clara", "group": "pele", "name": "Clara", "hex": "#edd0ab" },
+    { "id": "cor.pele_media", "group": "pele", "name": "Média", "hex": "#c69573" },
+    { "id": "cor.pele_morena", "group": "pele", "name": "Morena", "hex": "#9d6b49" },
+    { "id": "cor.pele_escura", "group": "pele", "name": "Escura", "hex": "#694637" },
+    { "id": "cor.pele_varkhan_rosada", "group": "pele", "name": "Rosada", "hex": "#c4826c" },
+    { "id": "cor.pele_varkhan_vermelha", "group": "pele", "name": "Vermelha", "hex": "#98564f" },
+    { "id": "cor.pele_varkhan_vinho", "group": "pele", "name": "Vinho", "hex": "#78505b" },
+    { "id": "cor.pele_varkhan_cobre", "group": "pele", "name": "Cobre", "hex": "#a76847" },
+    { "id": "cor.pele_sylvari_nevoa", "group": "pele", "name": "Névoa", "hex": "#b4d1c7" },
+    { "id": "cor.pele_sylvari_folha", "group": "pele", "name": "Folha", "hex": "#86b2a7" },
+    { "id": "cor.pele_sylvari_lago", "group": "pele", "name": "Lago", "hex": "#68939c" },
+    { "id": "cor.pele_sylvari_sombra", "group": "pele", "name": "Sombra", "hex": "#557c86" },
+    { "id": "cor.pele_gronn_musgo", "group": "pele", "name": "Musgo", "hex": "#a6b07b" },
+    { "id": "cor.pele_gronn_oliva", "group": "pele", "name": "Oliva", "hex": "#81905c" },
+    { "id": "cor.pele_gronn_floresta", "group": "pele", "name": "Floresta", "hex": "#647951" },
+    { "id": "cor.pele_gronn_pedra", "group": "pele", "name": "Pedra", "hex": "#727d65" },
     { "id": "cor.cabelo_preto", "group": "cabelo", "name": "Preto", "hex": "#2c2420" },
     { "id": "cor.cabelo_castanho", "group": "cabelo", "name": "Castanho", "hex": "#6b3b1f" },
     { "id": "cor.cabelo_ruivo", "group": "cabelo", "name": "Ruivo", "hex": "#a8471f" },
-    { "id": "cor.cabelo_loiro", "group": "cabelo", "name": "Loiro", "hex": "#c79a3c" },
+    { "id": "cor.cabelo_loiro", "group": "cabelo", "name": "Loiro", "hex": "#d9b45a" },
     { "id": "cor.cabelo_grisalho", "group": "cabelo", "name": "Grisalho", "hex": "#a9a49c" },
+    { "id": "cor.cabelo_branco", "group": "cabelo", "name": "Branco", "hex": "#e4e0d6" },
     { "id": "cor.tecido_marrom", "group": "tecido", "name": "Marrom", "hex": "#7a5a3a" },
     { "id": "cor.tecido_verde", "group": "tecido", "name": "Verde", "hex": "#4f6b3a" },
     { "id": "cor.tecido_azul", "group": "tecido", "name": "Azul", "hex": "#3d557a" },
@@ -43,10 +64,8 @@
     { "id": "cor.tecido_cinza", "group": "tecido", "name": "Cinza", "hex": "#6e6a64" },
     { "id": "cor.tecido_creme", "group": "tecido", "name": "Creme", "hex": "#cdb68c" },
     { "id": "cor.tecido_escuro", "group": "tecido", "name": "Escuro", "hex": "#3b342e" },
-    { "id": "cor.sapato_marrom", "group": "sapato", "name": "Marrom", "hex": "#5a3a22" },
-    { "id": "cor.sapato_escuro", "group": "sapato", "name": "Escuro", "hex": "#3a2a20" },
-    { "id": "cor.sapato_claro", "group": "sapato", "name": "Claro", "hex": "#8a6440" },
-    { "id": "cor.sapato_preto", "group": "sapato", "name": "Preto", "hex": "#2a2622" },
-    { "id": "cor.sapato_cinza", "group": "sapato", "name": "Cinza", "hex": "#6e6a64" }
+    { "id": "cor.tecido_roxo", "group": "tecido", "name": "Roxo", "hex": "#5b4a7a" },
+    { "id": "cor.tecido_turquesa", "group": "tecido", "name": "Turquesa", "hex": "#368e91" },
+    { "id": "cor.tecido_palha", "group": "tecido", "name": "Palha", "hex": "#d8c07a" }
   ]
 }

@@ -7,9 +7,8 @@ export interface HudActions {
   attack: () => void;
   center: () => void;
   newGame: () => void;
-  /** Teste visual: liga/desliga o personagem em pixel art. Devolve o novo estado. */
-  togglePixel: () => boolean;
-  pixelOn: boolean;
+  /** Entra no cenário técnico (Aren, Lysa e Miran) ou volta para a partida normal. */
+  toggleTechnical: () => void;
 }
 
 /** Barra de controles em HTML/CSS por cima do jogo. */
@@ -19,6 +18,8 @@ export class Hud {
   private intentEl: HTMLElement;
   private toastEl: HTMLElement;
   private toastTimer: number | undefined;
+  private techButton: HTMLButtonElement;
+  private versionText = '';
 
   constructor(actions: HudActions, version: string) {
     const hud = document.getElementById('hud')!;
@@ -61,19 +62,25 @@ export class Hud {
       return b;
     };
     play.append(
-      mk('Atacar', 'Golpe visual (sem dano na E1)', actions.attack),
+      mk('Atacar', 'Golpe visual (o combate chega na E3)', actions.attack),
       mk('Centralizar', 'Câmera no personagem', actions.center),
       mk('Novo', 'Novo jogo com novo personagem', actions.newGame),
     );
-    const visual = mk('', 'Trocar o visual do personagem (teste)', () => setVisual(actions.togglePixel()));
-    const setVisual = (on: boolean) => { visual.textContent = on ? 'Visual: Pixel' : 'Visual: Liso'; };
-    setVisual(actions.pixelOn);
-    play.append(visual);
+    this.techButton = mk('Cenário técnico', 'Testes com Aren, Lysa e Miran (não grava no save normal)', actions.toggleTechnical);
+    play.append(this.techButton);
 
     hud.append(speeds, this.clockEl, files, play);
     this.intentEl = document.getElementById('intent')!;
     this.toastEl = document.getElementById('toast')!;
-    document.getElementById('version')!.textContent = `Terras Sem Coroa v${version} · E1`;
+    this.versionText = `Terras Sem Coroa v${version} · E2`;
+    document.getElementById('version')!.textContent = this.versionText;
+  }
+
+  /** Mostra se está no cenário técnico (botões de save avisam que não gravam). */
+  setTechnical(on: boolean): void {
+    this.techButton.textContent = on ? 'Voltar à partida' : 'Cenário técnico';
+    this.techButton.classList.toggle('active', on);
+    document.getElementById('version')!.textContent = on ? `${this.versionText} · CENÁRIO TÉCNICO` : this.versionText;
   }
 
   setSpeed(speed: GameSpeed): void {
