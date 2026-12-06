@@ -54,6 +54,9 @@ async function start(): Promise<void> {
   };
   const player = (): Entity | undefined => Object.values(sim.world.entities).find((e) => e.kind === 'player');
 
+  const PIXEL_KEY = 'tsc.visual.pixel';
+  let pixelOn = true;
+  try { pixelOn = localStorage.getItem(PIXEL_KEY) !== '0'; } catch { /* sem armazenamento: usa o padrão */ }
   const hud = new Hud(
     {
       setSpeed: (speed) => setSpeed(speed),
@@ -62,6 +65,13 @@ async function start(): Promise<void> {
       attack: () => { const p = player(); if (p) sim.enqueue({ type: 'attack_visual', entityId: p.id }); },
       center: () => scene?.centerOnPlayer(),
       newGame: () => void newGame(),
+      pixelOn,
+      togglePixel: () => {
+        pixelOn = !pixelOn;
+        try { localStorage.setItem(PIXEL_KEY, pixelOn ? '1' : '0'); } catch { /* ignora */ }
+        scene?.setPixelMode(pixelOn);
+        return pixelOn;
+      },
     },
     __GAME_VERSION__,
   );
@@ -167,6 +177,7 @@ async function start(): Promise<void> {
       if (p) sim.enqueue({ type: 'move', entityId: p.id, x, y });
     },
   });
+  scene.setPixelMode(pixelOn);
 
   // A tela do celular tem mais pixels que o tamanho em CSS: o jogo desenha na densidade real
   // (PIXEL_RATIO) e é mostrado reduzido, para não ficar embaçado.

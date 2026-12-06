@@ -7,6 +7,9 @@ export interface HudActions {
   attack: () => void;
   center: () => void;
   newGame: () => void;
+  /** Teste visual: liga/desliga o personagem em pixel art. Devolve o novo estado. */
+  togglePixel: () => boolean;
+  pixelOn: boolean;
 }
 
 /** Barra de controles em HTML/CSS por cima do jogo. */
@@ -62,6 +65,10 @@ export class Hud {
       mk('Centralizar', 'Câmera no personagem', actions.center),
       mk('Novo', 'Novo jogo com novo personagem', actions.newGame),
     );
+    const visual = mk('', 'Trocar o visual do personagem (teste)', () => setVisual(actions.togglePixel()));
+    const setVisual = (on: boolean) => { visual.textContent = on ? 'Visual: Pixel' : 'Visual: Liso'; };
+    setVisual(actions.pixelOn);
+    play.append(visual);
 
     hud.append(speeds, this.clockEl, files, play);
     this.intentEl = document.getElementById('intent')!;

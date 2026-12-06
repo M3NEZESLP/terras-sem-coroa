@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.3 — Teste de visual pixel art (2026-12-06)
+
+- Novo botão "Visual: Pixel / Liso" (só visual, não entra no save; a escolha fica no navegador).
+- Modo Pixel: o personagem é desenhado já pequeno (40 px de arte), com bordas duras, contorno escuro de 1 pixel e sombra no chão, para ler bem de longe.
+
 ## 0.1.2 — E1 nitidez com zoom afastado (2026-12-06)
 
 - Ao afastar, o desenho do personagem é reduzido com suavização (antes perdia pixels e serrilhava). De perto continua em pixels nítidos.
