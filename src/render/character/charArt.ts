@@ -198,7 +198,10 @@ export class CharacterArt {
   draw(c: Ctx, spec: DrawSpec): void {
     const vn: View = spec.facing === 'left' || spec.facing === 'right' ? 'side' : spec.facing;
     c.save();
-    c.imageSmoothingEnabled = false;
+    // De perto, pixels nítidos. De longe (desenho reduzido), suaviza a redução para não serrilhar nem sumir detalhe.
+    const scale = Math.abs(c.getTransform().a);
+    c.imageSmoothingEnabled = scale < 0.85;
+    c.imageSmoothingQuality = 'high';
     if (spec.facing === 'left') c.scale(-1, 1);
     c.fillStyle = 'rgba(0,0,0,0.22)';
     c.beginPath();

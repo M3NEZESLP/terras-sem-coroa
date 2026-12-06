@@ -21,7 +21,7 @@ export const PIXEL_RATIO = Math.min(2, Math.max(1, window.devicePixelRatio || 1)
 /** Movimento máximo do dedo para ainda contar como toque, e não arrasto (já na densidade da tela). */
 const TAP_SLOP = 12 * PIXEL_RATIO;
 const TAP_MAX_MS = 450;
-const ZOOM_MIN = 0.5 * PIXEL_RATIO;
+const ZOOM_MIN = 0.7 * PIXEL_RATIO;
 const ZOOM_MAX = 4 * PIXEL_RATIO;
 
 export interface SceneDeps {

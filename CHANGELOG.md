@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.2 — E1 nitidez com zoom afastado (2026-12-06)
+
+- Ao afastar, o desenho do personagem é reduzido com suavização (antes perdia pixels e serrilhava). De perto continua em pixels nítidos.
+- Zoom mínimo um pouco maior, para o personagem nunca ficar pequeno demais para ler.
+
 ## 0.1.1 — E1 ajuste de nitidez (2026-12-06)
 
 - O jogo passa a desenhar na densidade real da tela do celular (até 2x), em vez de esticar uma imagem menor.
