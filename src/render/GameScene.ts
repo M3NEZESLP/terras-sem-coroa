@@ -9,15 +9,20 @@ import { CharacterArt, type Pose } from './character/charArt';
 export const TILE_PX = 32;
 /** Altura do personagem no mundo, em pixels (≈ 1,7 tile). */
 const CHAR_WORLD_PX = 56;
-/** Canvas de cada personagem: desenhado em meia escala do provador. */
-const DRAW_SCALE = 0.5;
-const CANVAS_W = 180;
-const CANVAS_H = 190;
-const ORIGIN_X = 90;
-const ORIGIN_Y = 172;
-/** Movimento máximo do dedo (px de tela) para ainda contar como toque, e não arrasto. */
-const TAP_SLOP = 12;
+/** Pixels do mundo por ponto de desenho do personagem. */
+const WORLD_PER_UNIT = CHAR_WORLD_PX / CharacterArt.HEIGHT;
+/** Área de desenho de cada personagem, em pontos de desenho (cabe arma e arco). */
+const AREA_W = 360;
+const AREA_H = 380;
+const ORIGIN_X = 180;
+const ORIGIN_Y = 344;
+/** Densidade de pixels da tela (celular), limitada para não pesar. */
+export const PIXEL_RATIO = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
+/** Movimento máximo do dedo para ainda contar como toque, e não arrasto (já na densidade da tela). */
+const TAP_SLOP = 12 * PIXEL_RATIO;
 const TAP_MAX_MS = 450;
+const ZOOM_MIN = 0.5 * PIXEL_RATIO;
+const ZOOM_MAX = 4 * PIXEL_RATIO;
 
 export interface SceneDeps {
   getSim: () => Simulation;
@@ -35,6 +40,8 @@ interface CharView {
   tex: Phaser.Textures.CanvasTexture;
   img: Phaser.GameObjects.Image;
   walkTime: number;
+  /** Pixels do canvas por ponto de desenho: acompanha o zoom para o boneco ficar nítido. */
+  scale: number;
 }
 
 /**
@@ -75,7 +82,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private defaultZoom(): number {
-    return Phaser.Math.Clamp(Math.min(this.scale.width, this.scale.height) / (TILE_PX * 9), 0.6, 3);
+    return Phaser.Math.Clamp(Math.min(this.scale.width, this.scale.height) / (TILE_PX * 9), ZOOM_MIN, ZOOM_MAX);
   }
 
   /** Volta a câmera para o personagem do jogador. */
@@ -107,7 +114,7 @@ export class GameScene extends Phaser.Scene {
       if (down.length >= 2 && this.gesture.pinchDist > 0) {
         const [a, b] = down as [Phaser.Input.Pointer, Phaser.Input.Pointer];
         const dist = Phaser.Math.Distance.Between(a.x, a.y, b.x, b.y);
-        cam.setZoom(Phaser.Math.Clamp((this.gesture.pinchZoom * dist) / this.gesture.pinchDist, 0.5, 4));
+        cam.setZoom(Phaser.Math.Clamp((this.gesture.pinchZoom * dist) / this.gesture.pinchDist, ZOOM_MIN, ZOOM_MAX));
         return;
       }
       if (Math.hypot(p.x - this.gesture.downX, p.y - this.gesture.downY) > TAP_SLOP) this.gesture.moved = true;
@@ -130,7 +137,7 @@ export class GameScene extends Phaser.Scene {
       this.deps.onTapTile(tx, ty);
     });
     this.input.on('wheel', (_p: unknown, _o: unknown, _dx: number, dy: number) => {
-      cam.setZoom(Phaser.Math.Clamp(cam.zoom * (dy > 0 ? 0.9 : 1.1), 0.5, 4));
+      cam.setZoom(Phaser.Math.Clamp(cam.zoom * (dy > 0 ? 0.9 : 1.1), ZOOM_MIN, ZOOM_MAX));
     });
   }
 
@@ -139,12 +146,20 @@ export class GameScene extends Phaser.Scene {
     if (!view) {
       const key = `char:${entity.id}`;
       if (this.textures.exists(key)) this.textures.remove(key);
-      const tex = this.textures.createCanvas(key, CANVAS_W, CANVAS_H)!;
+      const tex = this.textures.createCanvas(key, 8, 8)!;
       tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
-      const img = this.add.image(0, 0, key).setOrigin(ORIGIN_X / CANVAS_W, ORIGIN_Y / CANVAS_H);
-      img.setScale(CHAR_WORLD_PX / (CharacterArt.HEIGHT * DRAW_SCALE));
-      view = { tex, img, walkTime: 0 };
+      const img = this.add.image(0, 0, key).setOrigin(ORIGIN_X / AREA_W, ORIGIN_Y / AREA_H);
+      view = { tex, img, walkTime: 0, scale: 0 };
       this.views.set(entity.id, view);
+    }
+    // Desenha o boneco já no tamanho em que ele aparece na tela (1 pixel do canvas = 1 pixel da tela),
+    // assim ele fica nítido em qualquer zoom. O tamanho muda em degraus para não refazer a toda hora.
+    const wanted = Math.max(0.08, Math.round(WORLD_PER_UNIT * this.cameras.main.zoom * 20) / 20);
+    if (wanted !== view.scale) {
+      view.scale = wanted;
+      view.tex.setSize(Math.ceil(AREA_W * wanted), Math.ceil(AREA_H * wanted));
+      view.img.setTexture(view.tex.key).setOrigin(ORIGIN_X / AREA_W, ORIGIN_Y / AREA_H);
+      view.img.setScale(WORLD_PER_UNIT / wanted);
     }
     return view;
   }
@@ -177,8 +192,8 @@ export class GameScene extends Phaser.Scene {
 
       const ctx = view.tex.getContext();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
-      ctx.setTransform(DRAW_SCALE, 0, 0, DRAW_SCALE, ORIGIN_X, ORIGIN_Y);
+      ctx.clearRect(0, 0, view.tex.width, view.tex.height);
+      ctx.setTransform(view.scale, 0, 0, view.scale, ORIGIN_X * view.scale, ORIGIN_Y * view.scale);
       this.deps.art.draw(ctx, { appearance: entity.appearance, weaponId: entity.weaponId, shieldId: entity.shieldId, facing: entity.facing, pose });
       view.tex.refresh();
       view.img.setPosition((x + 0.5) * TILE_PX, (y + 0.5) * TILE_PX + TILE_PX * 0.35);

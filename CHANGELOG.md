@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## 0.1.1 — E1 ajuste de nitidez (2026-12-06)
+
+- O jogo passa a desenhar na densidade real da tela do celular (até 2x), em vez de esticar uma imagem menor.
+- Cada personagem é desenhado já no tamanho em que aparece na tela: fica nítido com zoom aproximado ou afastado.
+
 ## 0.1.0 — E1 Primeira versão jogável (2026-12-06)
 
 - Personagens modulares (TSC-ART-02): manequim, roupa, olhos, cabelo e cores, desenhados por camadas e animados com os movimentos capturados dos vídeos (andar, parado, ataque) nas 4 direções.

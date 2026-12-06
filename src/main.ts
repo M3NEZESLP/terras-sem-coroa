@@ -8,7 +8,7 @@ import { createNewWorld, E1_NPCS } from './core/worldgen';
 import { loadContent } from './data/content';
 import { IndexedDbStorage, MemoryStorage, type KeyValueStorage } from './platform/storage';
 import { assetList, CharacterArt, loadImages } from './render/character/charArt';
-import { GameScene } from './render/GameScene';
+import { GameScene, PIXEL_RATIO } from './render/GameScene';
 import { SaveManager, type SaveSlot } from './save/saveManager';
 import { openCreator } from './ui/creator';
 import { Hud } from './ui/hud';
@@ -168,14 +168,21 @@ async function start(): Promise<void> {
     },
   });
 
-  new Phaser.Game({
+  // A tela do celular tem mais pixels que o tamanho em CSS: o jogo desenha na densidade real
+  // (PIXEL_RATIO) e é mostrado reduzido, para não ficar embaçado.
+  const size = () => ({ width: Math.round(window.innerWidth * PIXEL_RATIO), height: Math.round(window.innerHeight * PIXEL_RATIO) });
+  const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
     backgroundColor: '#14110f',
     pixelArt: true,
     input: { activePointers: 3 },
-    scale: { mode: Phaser.Scale.RESIZE, width: window.innerWidth, height: window.innerHeight },
+    scale: { mode: Phaser.Scale.NONE, ...size(), zoom: 1 / PIXEL_RATIO },
     scene,
+  });
+  window.addEventListener('resize', () => {
+    const s = size();
+    game.scale.resize(s.width, s.height);
   });
 }
 
