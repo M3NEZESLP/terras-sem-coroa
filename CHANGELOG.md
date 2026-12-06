@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## 0.2.1 — Arco com as duas mãos (2026-12-06)
+
+- Ao atirar, a outra mão vai até a corda e puxa a flecha (antes o arqueiro atirava com uma mão só).
+
 ## 0.2.0 — E2 Personagens e Criação (2026-12-06)
 
 - Personagens novos desenhados por código (estilo chibi, sem pernas, mãos flutuantes, contorno grosso): nítidos em qualquer zoom. Saíram as imagens do manequim antigo, os movimentos de vídeo e o modo pixel.

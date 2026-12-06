@@ -317,7 +317,14 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, L: Look, facing: Fa
   const hs = view === 'side' ? [swing * 4.5, 0] : [0, swing * 2];
   const breath = walking ? 0 : Math.sin(time * 2.2 + phase) * 0.7;
   const wx = P.w[0] + hs[0]! + Math.cos(ang) * reach, wy = P.w[1] + hs[1]! + breath + Math.sin(ang) * reach;
-  const ox = P.o[0] - hs[0]!, oy = P.o[1] - hs[1]! + breath;
+  let ox = P.o[0] - hs[0]!, oy = P.o[1] - hs[1]! + breath;
+  // Arco: ao atirar, a outra mão vai até a corda e puxa (as duas mãos no arco).
+  const drawing = style === 'disparo' && pose.mode === 'attack' && pose.p < 0.62;
+  if (drawing) {
+    const back = 1.5 + pull;
+    ox = wx - Math.cos(ang) * back;
+    oy = wy - Math.sin(ang) * back;
+  }
   const weaponHand = () => {
     if (L.weapon) {
       c.save(); c.translate(wx, wy); c.rotate(ang); drawWeapon(L.weapon.shape, pull);
@@ -328,12 +335,12 @@ export function drawCharacter(ctx: CanvasRenderingContext2D, L: Look, facing: Fa
   };
   const offHand = () => { drawHand(ox, oy, L); drawShield(ox + (view === 'front' ? 2 : view === 'back' ? -2 : -1), oy + 1, L, view); };
   if (view === 'back') { weaponHand(); offHand(); }
-  if (view === 'side') offHand();
+  if (view === 'side' && !drawing) offHand();
   drawHairBack(L, view);
   drawBody(L, view);
   drawHead(L, view);
   drawRace(L, view);
-  if (view === 'front') { offHand(); weaponHand(); }
-  if (view === 'side') weaponHand();
+  if (view === 'front') { if (drawing) { weaponHand(); offHand(); } else { offHand(); weaponHand(); } }
+  if (view === 'side') { weaponHand(); if (drawing) offHand(); }
   c.restore();
 }
