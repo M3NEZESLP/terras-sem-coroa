@@ -7,6 +7,8 @@ RPG sandbox de fantasia da M3 Games (top-down, pixel art, combate autônomo). Pr
 - TSC-TEC-01 Documento Técnico: arquitetura e plano de etapas.
 - TSC-MEC-01 v1.1 + TSC-MEC-02 v1.2: mecânicas do Marco 1 (a v1.2 prevalece nos pontos que responde).
 - TSC-DIR-01: decisões da Direção Criativa.
+- TSC-MEC-03 + 03-A + 03-B: personagens modulares e equipamentos (a 03-B prevalece: só arma e escudo aparecem).
+- TSC-ART-02: sistema de personagem (manequim, movimentos, peças, regras de pedido ao Estúdio).
 - 05 Registros de Etapas: um registro TSC-REG-Ex por etapa concluída.
 
 Todo documento novo do projeto vai para essa pasta do Drive. Mensagens para o Atlas (ChatGPT) sempre num bloco pronto para copiar, indicando o departamento de destino.
@@ -20,6 +22,7 @@ Todo documento novo do projeto vai para essa pasta do Drive. Mensagens para o At
 - Aleatoriedade só pelo `Rng` com semente, cujo estado fica no save.
 - Conteúdo em `data/*.json` com IDs estáveis `categoria.nome`, validado por `src/schemas/`. Um ID publicado nunca é reutilizado; aposentados vão para `data/redirects.json`.
 - O save guarda só estado, com IDs. Mudou o formato? Suba `CURRENT_FORMAT_VERSION`, crie a migração e um teste.
+- Personagens: aparência só por IDs (`data/appearance.json`), desenhada em `src/render/character/`. Peças novas entram como imagens em `public/assets/char/` (ferramentas em TSC-ART-02).
 - Sem abstrações prematuras: efeitos da v1 são uma lista fechada (dano, cura, modificador temporário, dano contínuo, atordoamento).
 
 ## Comandos

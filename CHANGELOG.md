@@ -1,5 +1,17 @@
 # Histórico de versões
 
+## 0.1.0 — E1 Primeira versão jogável (2026-12-06)
+
+- Personagens modulares (TSC-ART-02): manequim, roupa, olhos, cabelo e cores, desenhados por camadas e animados com os movimentos capturados dos vídeos (andar, parado, ataque) nas 4 direções.
+- Criação de personagem: corpo, pele, olhos, cabelo e cor, roupa e cor do tecido, cor do sapato; arma e escudo de teste.
+- Movimento por toque com caminho (A*) em tiles, contornando água e ruínas; sempre via comando na simulação.
+- Câmera: arrastar move, pinça e roda do mouse dão zoom; só toque curto vira ordem. Botão Centralizar.
+- 7 NPCs sorteados por tipo (habitante, viajante, bandido) com a semente do mundo, passeando perto de casa. A aparência é salva por IDs e não muda ao carregar.
+- Golpe só visual, com duração igual ao intervalo da arma (sem dano; combate na E2).
+- Dados novos validados: aparência, itens (TSC-MEC-03) e tipos de NPC (TSC-MEC-03-B).
+- Save no formato 2, com migração do formato 1 (E0) e teste com save de exemplo.
+- 54 testes automáticos (31 da E0 mantidos).
+
 ## 0.0.1 — E0 Fundação (2026-12-05)
 
 - Projeto Vite + TypeScript + Phaser 4.2.1, com versões fixas.

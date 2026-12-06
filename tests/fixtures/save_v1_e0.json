@@ -1,0 +1,40 @@
+{
+ "format": "tsc-save",
+ "formatVersion": 1,
+ "gameVersion": "0.0.1",
+ "savedAt": "2026-12-05T20:00:00.000Z",
+ "checksum": "7f1fc241",
+ "data": {
+  "world": {
+   "mapId": "map.test",
+   "mapWidth": 24,
+   "mapHeight": 16,
+   "tick": 37,
+   "rng": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "entities": {
+    "char.test": {
+     "id": "char.test",
+     "postureId": "posture.defensive",
+     "pos": {
+      "x": 5.5,
+      "y": 8
+     },
+     "prevPos": {
+      "x": 5.275,
+      "y": 8
+     },
+     "target": {
+      "x": 9,
+      "y": 8
+     },
+     "speed": 2.25
+    }
+   }
+  }
+ }
+}

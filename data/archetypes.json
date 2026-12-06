@@ -1,0 +1,22 @@
+[
+  { "id": "arquetipo.habitante", "name": "Habitante",
+    "outfits": ["visual.roupa_comum", "visual.roupa_campones"],
+    "clothColors": ["cor.tecido_marrom", "cor.tecido_verde", "cor.tecido_azul", "cor.tecido_vermelho", "cor.tecido_cinza", "cor.tecido_creme"],
+    "weapons": [], "weaponChance": 0, "shields": [] },
+  { "id": "arquetipo.viajante", "name": "Viajante",
+    "outfits": ["visual.roupa_comum", "visual.roupa_viajante", "visual.roupa_cacador"],
+    "clothColors": ["cor.tecido_marrom", "cor.tecido_verde", "cor.tecido_azul", "cor.tecido_cinza", "cor.tecido_creme"],
+    "weapons": ["arma.cajado_madeira", "arma.adaga_simples"], "weaponChance": 50, "shields": [] },
+  { "id": "arquetipo.bandido", "name": "Bandido",
+    "outfits": ["visual.bandido"],
+    "clothColors": ["cor.tecido_escuro"],
+    "weapons": ["arma.espada_ferro"], "weaponChance": 100, "shields": [] },
+  { "id": "arquetipo.saqueador", "name": "Saqueador arqueiro",
+    "outfits": ["visual.saqueador"],
+    "clothColors": ["cor.tecido_escuro", "cor.tecido_cinza", "cor.tecido_marrom"],
+    "weapons": ["arma.arco_simples"], "weaponChance": 100, "shields": [] },
+  { "id": "arquetipo.guarda", "name": "Guarda",
+    "outfits": ["visual.guarda"],
+    "clothColors": ["cor.tecido_vermelho"],
+    "weapons": ["arma.espada_ferro"], "weaponChance": 100, "shields": ["escudo.redondo", "escudo.madeira"] }
+]

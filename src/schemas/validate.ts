@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { mapSchema, postureSchema, redirectsSchema, tileSchema, type ContentBundle } from './content';
+import { appearanceSchema, archetypeSchema, itemSchema, mapSchema, postureSchema, redirectsSchema, tileSchema, type AppearanceContent, type ContentBundle } from './content';
 
 export interface ValidationResult {
   ok: boolean;
@@ -11,7 +11,17 @@ export interface ValidationResult {
  * Valida todo o conteúdo do jogo. Um build com erro de dados não é publicado:
  * este validador roda nos testes, e os testes bloqueiam a publicação.
  */
-export function validateContent(raw: { tiles: unknown; postures: unknown; maps: unknown[]; redirects: unknown }): ValidationResult {
+export interface RawContent {
+  tiles: unknown;
+  postures: unknown;
+  maps: unknown[];
+  redirects: unknown;
+  appearance: unknown;
+  items: unknown;
+  archetypes: unknown;
+}
+
+export function validateContent(raw: RawContent): ValidationResult {
   const errors: string[] = [];
 
   const parse = <T>(schema: z.ZodType<T>, value: unknown, where: string): T | null => {
@@ -27,6 +37,9 @@ export function validateContent(raw: { tiles: unknown; postures: unknown; maps: 
   const postures = parse(z.array(postureSchema), raw.postures, 'postures.json') ?? [];
   const maps = raw.maps.map((m, i) => parse(mapSchema, m, `maps[${i}]`)).filter((m) => m !== null);
   const redirects = parse(redirectsSchema, raw.redirects, 'redirects.json') ?? {};
+  const appearance = parse(appearanceSchema, raw.appearance, 'appearance.json');
+  const items = parse(z.array(itemSchema), raw.items, 'items.json') ?? [];
+  const archetypes = parse(z.array(archetypeSchema), raw.archetypes, 'archetypes.json') ?? [];
 
   // IDs únicos em todo o jogo.
   const allIds = new Map<string, string>();
@@ -38,6 +51,16 @@ export function validateContent(raw: { tiles: unknown; postures: unknown; maps: 
   tiles.forEach((t) => register(t.id, 'tiles.json'));
   postures.forEach((p) => register(p.id, 'postures.json'));
   maps.forEach((m) => register(m.id, 'maps'));
+  if (appearance) {
+    for (const group of ['bodies', 'eyes', 'hair', 'outfits', 'colors'] as const) {
+      for (const entry of appearance[group]) register(entry.id, `appearance.json › ${group}`);
+    }
+  }
+  items.forEach((i) => register(i.id, 'items.json'));
+  archetypes.forEach((a) => register(a.id, 'archetypes.json'));
+
+  // Arquétipos: só referências existentes e coerentes.
+  if (appearance) checkArchetypes(archetypes, appearance, items, errors);
 
   // Mapas: largura uniforme e referências existentes.
   const tileIds = new Set(tiles.map((t) => t.id));
@@ -63,6 +86,28 @@ export function validateContent(raw: { tiles: unknown; postures: unknown; maps: 
   return {
     ok: errors.length === 0,
     errors,
-    content: errors.length === 0 ? { tiles, postures, maps, redirects } : null,
+    content: errors.length === 0 && appearance ? { tiles, postures, maps, redirects, appearance, items, archetypes } : null,
   };
+}
+
+function checkArchetypes(
+  archetypes: ContentBundle['archetypes'],
+  appearance: AppearanceContent,
+  items: ContentBundle['items'],
+  errors: string[],
+): void {
+  const outfits = new Set(appearance.outfits.map((o) => o.id));
+  const cloth = new Set(appearance.colors.filter((c) => c.group === 'tecido').map((c) => c.id));
+  const byId = new Map(items.map((i) => [i.id, i]));
+  for (const a of archetypes) {
+    for (const id of a.outfits) if (!outfits.has(id)) errors.push(`${a.id}: roupa "${id}" não existe`);
+    for (const id of a.clothColors) if (!cloth.has(id)) errors.push(`${a.id}: "${id}" não é uma cor de tecido`);
+    for (const id of a.weapons) if (byId.get(id)?.slot !== 'arma') errors.push(`${a.id}: "${id}" não é uma arma`);
+    for (const id of a.shields) if (byId.get(id)?.slot !== 'escudo') errors.push(`${a.id}: "${id}" não é um escudo`);
+    const twoHanded = a.weapons.some((id) => {
+      const item = byId.get(id);
+      return item?.slot === 'arma' && item.hands === 2;
+    });
+    if (twoHanded && a.shields.length > 0) errors.push(`${a.id}: arma de duas mãos não pode ter escudo`);
+  }
 }

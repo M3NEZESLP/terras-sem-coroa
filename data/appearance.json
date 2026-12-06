@@ -1,0 +1,52 @@
+{
+  "bodies": [
+    { "id": "corpo.masculino", "name": "Masculino", "head": "base_head_m" },
+    { "id": "corpo.feminino", "name": "Feminino", "head": "base_head_f" }
+  ],
+  "eyes": [
+    { "id": "olhos.redondo", "name": "Redondo", "asset": "olhos_redondo" },
+    { "id": "olhos.oval", "name": "Oval", "asset": "olhos_oval" },
+    { "id": "olhos.amendoado", "name": "Amendoado", "asset": "olhos_amendoado" },
+    { "id": "olhos.calmo", "name": "Calmo", "asset": "olhos_calmo" },
+    { "id": "olhos.firme", "name": "Firme", "asset": "olhos_firme" }
+  ],
+  "hair": [
+    { "id": "cabelo.baguncado", "name": "Bagunçado", "asset": "cabelo_baguncado" },
+    { "id": "cabelo.topete", "name": "Topete", "asset": "cabelo_topete" },
+    { "id": "cabelo.coque", "name": "Coque", "asset": "cabelo_coque" },
+    { "id": "cabelo.franja", "name": "Franja", "asset": "cabelo_franja" },
+    { "id": "cabelo.longo", "name": "Longo", "asset": "cabelo_longo" }
+  ],
+  "outfits": [
+    { "id": "visual.roupa_comum", "name": "Comum", "asset": "roupa_comum", "dyeable": true, "exclusive": false },
+    { "id": "visual.roupa_campones", "name": "Camponês", "asset": "roupa_campones", "dyeable": true, "exclusive": false },
+    { "id": "visual.roupa_viajante", "name": "Viajante", "asset": "roupa_viajante", "dyeable": true, "exclusive": false },
+    { "id": "visual.roupa_cacador", "name": "Caçador", "asset": "roupa_cacador", "dyeable": true, "exclusive": false },
+    { "id": "visual.bandido", "name": "Bandido", "asset": "roupa_couro_desgastado", "dyeable": false, "exclusive": true },
+    { "id": "visual.saqueador", "name": "Saqueador", "asset": "roupa_cacador", "dyeable": true, "exclusive": true },
+    { "id": "visual.guarda", "name": "Guarda", "asset": "roupa_malha", "dyeable": false, "exclusive": true }
+  ],
+  "colors": [
+    { "id": "cor.pele_clara", "group": "pele", "name": "Clara", "hex": "#f6c9a0" },
+    { "id": "cor.pele_media", "group": "pele", "name": "Média", "hex": "#e6a97a" },
+    { "id": "cor.pele_morena", "group": "pele", "name": "Morena", "hex": "#b9784c" },
+    { "id": "cor.pele_escura", "group": "pele", "name": "Escura", "hex": "#7a4a2e" },
+    { "id": "cor.cabelo_preto", "group": "cabelo", "name": "Preto", "hex": "#2c2420" },
+    { "id": "cor.cabelo_castanho", "group": "cabelo", "name": "Castanho", "hex": "#6b3b1f" },
+    { "id": "cor.cabelo_ruivo", "group": "cabelo", "name": "Ruivo", "hex": "#a8471f" },
+    { "id": "cor.cabelo_loiro", "group": "cabelo", "name": "Loiro", "hex": "#c79a3c" },
+    { "id": "cor.cabelo_grisalho", "group": "cabelo", "name": "Grisalho", "hex": "#a9a49c" },
+    { "id": "cor.tecido_marrom", "group": "tecido", "name": "Marrom", "hex": "#7a5a3a" },
+    { "id": "cor.tecido_verde", "group": "tecido", "name": "Verde", "hex": "#4f6b3a" },
+    { "id": "cor.tecido_azul", "group": "tecido", "name": "Azul", "hex": "#3d557a" },
+    { "id": "cor.tecido_vermelho", "group": "tecido", "name": "Vermelho", "hex": "#8a2b2b" },
+    { "id": "cor.tecido_cinza", "group": "tecido", "name": "Cinza", "hex": "#6e6a64" },
+    { "id": "cor.tecido_creme", "group": "tecido", "name": "Creme", "hex": "#cdb68c" },
+    { "id": "cor.tecido_escuro", "group": "tecido", "name": "Escuro", "hex": "#3b342e" },
+    { "id": "cor.sapato_marrom", "group": "sapato", "name": "Marrom", "hex": "#5a3a22" },
+    { "id": "cor.sapato_escuro", "group": "sapato", "name": "Escuro", "hex": "#3a2a20" },
+    { "id": "cor.sapato_claro", "group": "sapato", "name": "Claro", "hex": "#8a6440" },
+    { "id": "cor.sapato_preto", "group": "sapato", "name": "Preto", "hex": "#2a2622" },
+    { "id": "cor.sapato_cinza", "group": "sapato", "name": "Cinza", "hex": "#6e6a64" }
+  ]
+}

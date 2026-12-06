@@ -5,7 +5,8 @@
 export type SimEvent =
   | { type: 'command_applied'; tick: number; command: string; entityId: string }
   | { type: 'command_rejected'; tick: number; command: string; reason: string }
-  | { type: 'arrived'; tick: number; entityId: string; x: number; y: number };
+  | { type: 'arrived'; tick: number; entityId: string; x: number; y: number }
+  | { type: 'attack_visual'; tick: number; entityId: string; durationTicks: number };
 
 type Listener = (event: SimEvent) => void;
 

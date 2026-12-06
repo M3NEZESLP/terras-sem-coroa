@@ -6,7 +6,7 @@ RPG sandbox de fantasia da **M3 Games**: top-down, pixel art e combate autônomo
 
 ## Situação
 
-Marco 1, etapa **E0 — Fundação**: base técnica, relógio com pausa/1x/2x, validação de dados, testes automáticos e salvamento versionado. Ainda não é jogável.
+Marco 1, etapa **E1 — Primeira versão jogável**: criação de personagem, personagens modulares animados, movimento por toque com caminho, câmera com arrastar e pinça, NPCs sorteados por tipo e golpe visual. O combate de verdade chega na E2.
 
 ## Tecnologia
 
@@ -19,7 +19,8 @@ src/ui/        interface em HTML/CSS
 src/save/      salvamento versionado
 src/schemas/   esquemas e validador de dados
 src/platform/  armazenamento (IndexedDB)
-data/          conteúdo do jogo em JSON
+data/          conteúdo do jogo em JSON (aparência, itens, tipos de NPC, movimentos)
+public/assets/ imagens das peças dos personagens
 tests/         testes automáticos
 ```
 

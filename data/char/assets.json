@@ -1,0 +1,29 @@
+{
+ "pieceMidGray": {
+  "olhos_firme": 250.0,
+  "olhos_amendoado": 250.0,
+  "olhos_calmo": 250.0,
+  "olhos_oval": 250.0,
+  "olhos_redondo": 250.0,
+  "cabelo_baguncado": 121.0,
+  "cabelo_topete": 96.0,
+  "cabelo_coque": 123.0,
+  "cabelo_franja": 131.0,
+  "cabelo_longo": 146.0,
+  "roupa_comum": 131.0,
+  "roupa_campones": 136.0,
+  "roupa_viajante": 120.0,
+  "roupa_cacador": 127.0,
+  "roupa_couro_desgastado": 128.0,
+  "roupa_malha": 155.0
+ },
+ "itemViews": {
+  "espada": 1,
+  "adaga": 1,
+  "machado": 1,
+  "cajado": 1,
+  "arco": 2,
+  "escudo_madeira": 2,
+  "escudo_redondo": 2
+ }
+}

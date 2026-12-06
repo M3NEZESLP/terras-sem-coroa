@@ -4,6 +4,9 @@ export interface HudActions {
   setSpeed: (speed: GameSpeed) => void;
   save: () => void;
   load: () => void;
+  attack: () => void;
+  center: () => void;
+  newGame: () => void;
 }
 
 /** Barra de controles em HTML/CSS por cima do jogo. */
@@ -45,10 +48,25 @@ export class Hud {
     loadButton.addEventListener('click', actions.load);
     files.append(saveButton, loadButton);
 
-    hud.append(speeds, this.clockEl, files);
+    const play = document.createElement('div');
+    play.className = 'group';
+    const mk = (text: string, label: string, fn: () => void) => {
+      const b = document.createElement('button');
+      b.textContent = text;
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', fn);
+      return b;
+    };
+    play.append(
+      mk('Atacar', 'Golpe visual (sem dano na E1)', actions.attack),
+      mk('Centralizar', 'Câmera no personagem', actions.center),
+      mk('Novo', 'Novo jogo com novo personagem', actions.newGame),
+    );
+
+    hud.append(speeds, this.clockEl, files, play);
     this.intentEl = document.getElementById('intent')!;
     this.toastEl = document.getElementById('toast')!;
-    document.getElementById('version')!.textContent = `Terras Sem Coroa v${version} · E0`;
+    document.getElementById('version')!.textContent = `Terras Sem Coroa v${version} · E1`;
   }
 
   setSpeed(speed: GameSpeed): void {

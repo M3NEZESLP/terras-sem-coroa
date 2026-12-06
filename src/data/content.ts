@@ -2,10 +2,13 @@ import tiles from '../../data/tiles.json';
 import postures from '../../data/postures.json';
 import testMap from '../../data/maps/test.json';
 import redirects from '../../data/redirects.json';
+import appearance from '../../data/appearance.json';
+import items from '../../data/items.json';
+import archetypes from '../../data/archetypes.json';
 import { validateContent } from '../schemas/validate';
 import type { ContentBundle } from '../schemas/content';
 
-export const rawContent = { tiles, postures, maps: [testMap], redirects };
+export const rawContent = { tiles, postures, maps: [testMap], redirects, appearance, items, archetypes };
 
 /** Carrega e valida o conteúdo. Com erro, o jogo não inicia e mostra a lista. */
 export function loadContent(): ContentBundle {

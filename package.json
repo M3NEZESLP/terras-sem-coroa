@@ -1,7 +1,7 @@
 {
   "name": "terras-sem-coroa",
   "private": true,
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Terras Sem Coroa — RPG sandbox de fantasia da M3 Games",
   "type": "module",
   "engines": {
@@ -21,6 +21,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@types/node": "22.20.7",
     "fake-indexeddb": "6.2.9",
     "typescript": "7.0.2",
     "vite": "8.4.1",

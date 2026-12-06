@@ -1,0 +1,16 @@
+[
+  { "id": "arma.espada_ferro", "name": "Espada de ferro", "slot": "arma", "hands": 1, "damage": 14, "interval": 1.4, "range": 1.2,
+    "visual": { "asset": "item_espada", "views": 1, "kind": "lamina", "length": 1.05, "grip": 0.82 } },
+  { "id": "arma.arco_simples", "name": "Arco simples", "slot": "arma", "hands": 2, "damage": 12, "interval": 1.8, "range": 6,
+    "visual": { "asset": "item_arco", "views": 2, "kind": "arco", "length": 1.2, "grip": 0.5 } },
+  { "id": "arma.cajado_madeira", "name": "Cajado de madeira", "slot": "arma", "hands": 2, "damage": 8, "interval": 1.6, "range": 1.2,
+    "visual": { "asset": "item_cajado", "views": 1, "kind": "haste", "length": 1.5, "grip": 0.45 } },
+  { "id": "arma.machado_rustico", "name": "Machado rústico", "slot": "arma", "hands": 2, "damage": 18, "interval": 1.9, "range": 1.2,
+    "visual": { "asset": "item_machado", "views": 1, "kind": "lamina", "length": 0.95, "grip": 0.82 } },
+  { "id": "arma.adaga_simples", "name": "Adaga simples", "slot": "arma", "hands": 1, "damage": 8, "interval": 1.0, "range": 1.0,
+    "visual": { "asset": "item_adaga", "views": 1, "kind": "lamina", "length": 0.62, "grip": 0.76 } },
+  { "id": "escudo.madeira", "name": "Escudo de madeira", "slot": "escudo", "armor": 8,
+    "visual": { "asset": "item_escudo_madeira", "views": 2, "kind": "escudo", "length": 0.72, "grip": 0.5 } },
+  { "id": "escudo.redondo", "name": "Escudo redondo", "slot": "escudo", "armor": 8,
+    "visual": { "asset": "item_escudo_redondo", "views": 2, "kind": "escudo", "length": 0.68, "grip": 0.5 } }
+]

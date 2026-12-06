@@ -137,7 +137,21 @@ export class SaveManager {
 
 /** Troca IDs de conteúdo aposentados pelos novos. */
 export function applyRedirects(world: WorldState, redirects: Redirects): void {
+  const r = (id: string) => redirects[id] ?? id;
+  const rn = (id: string | null) => (id === null ? null : r(id));
   for (const entity of Object.values(world.entities)) {
-    entity.postureId = redirects[entity.postureId] ?? entity.postureId;
+    entity.postureId = r(entity.postureId);
+    entity.archetypeId = rn(entity.archetypeId);
+    entity.weaponId = rn(entity.weaponId);
+    entity.shieldId = rn(entity.shieldId);
+    const a = entity.appearance;
+    a.bodyId = r(a.bodyId);
+    a.skinColorId = r(a.skinColorId);
+    a.eyesId = r(a.eyesId);
+    a.hairId = rn(a.hairId);
+    a.hairColorId = r(a.hairColorId);
+    a.outfitId = rn(a.outfitId);
+    a.clothColorId = r(a.clothColorId);
+    a.shoeColorId = r(a.shoeColorId);
   }
 }

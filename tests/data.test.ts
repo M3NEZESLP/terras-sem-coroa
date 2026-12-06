@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { rawContent } from '../src/data/content';
-import { validateContent } from '../src/schemas/validate';
+import { validateContent, type RawContent } from '../src/schemas/validate';
 
 describe('Dados do jogo', () => {
   it('todo o conteúdo atual é válido', () => {
@@ -10,7 +10,7 @@ describe('Dados do jogo', () => {
 });
 
 describe('Validador', () => {
-  const base = () => structuredClone(rawContent) as {
+  const base = () => structuredClone(rawContent) as RawContent & {
     tiles: { id: string }[];
     postures: { id: string; detectionTiles: number }[];
     maps: { legend: Record<string, string>; rows: string[] }[];
@@ -51,5 +51,22 @@ describe('Validador', () => {
     const raw = base();
     raw.redirects['posture.old'] = 'posture.nao_existe';
     expect(validateContent(raw).errors.join()).toMatch(/redirects/);
+  });
+});
+
+describe('Validador da E1', () => {
+  const base = () => structuredClone(rawContent) as RawContent & { archetypes: { id: string; outfits: string[]; weapons: string[]; shields: string[] }[] };
+
+  it('acusa roupa inexistente num tipo de NPC', () => {
+    const raw = base();
+    raw.archetypes[0]!.outfits.push('visual.nao_existe');
+    expect(validateContent(raw).errors.join()).toMatch(/não existe/);
+  });
+
+  it('acusa escudo junto com arma de duas mãos', () => {
+    const raw = base();
+    raw.archetypes[0]!.weapons = ['arma.arco_simples'];
+    raw.archetypes[0]!.shields = ['escudo.madeira'];
+    expect(validateContent(raw).errors.join()).toMatch(/duas mãos/);
   });
 });
