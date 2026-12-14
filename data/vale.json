@@ -1,0 +1,106 @@
+[
+  {
+    "id": "vale.ponte",
+    "name": "Ponte do Ipê",
+    "x": 36,
+    "y": 30,
+    "desc": "Dita e a carroça",
+    "icon": "bridge"
+  },
+  {
+    "id": "vale.moinho",
+    "name": "Moinho da Serra",
+    "x": 53,
+    "y": 30,
+    "desc": "Moagem e fretes",
+    "icon": "mill"
+  },
+  {
+    "id": "vale.raso",
+    "name": "Passo das Pedras",
+    "x": 37,
+    "y": 49,
+    "desc": "Travessia a pé",
+    "icon": "waves"
+  },
+  {
+    "id": "vale.vila",
+    "name": "Brumavale",
+    "x": 20,
+    "y": 21,
+    "desc": "Padaria e mercado",
+    "icon": "house"
+  },
+  {
+    "id": "vale.praca",
+    "name": "Praça do Sino",
+    "x": 24,
+    "y": 25,
+    "desc": "Moradores e feira",
+    "icon": "people"
+  },
+  {
+    "id": "vale.bosque",
+    "name": "Bosque Oeste",
+    "x": 13,
+    "y": 12,
+    "desc": "Lenha e tábuas",
+    "icon": "tree"
+  },
+  {
+    "id": "vale.lago",
+    "name": "Lago das Garças",
+    "x": 31,
+    "y": 12,
+    "desc": "Pesca e descanso",
+    "icon": "fish"
+  },
+  {
+    "id": "vale.refugio",
+    "name": "Várzea do Sino",
+    "x": 19,
+    "y": 47,
+    "desc": "Construção e pouso",
+    "icon": "hammer"
+  },
+  {
+    "id": "vale.cais",
+    "name": "Cais do Pacto",
+    "x": 37,
+    "y": 41,
+    "desc": "Balsa e trabalho",
+    "icon": "boat"
+  },
+  {
+    "id": "vale.ruinas",
+    "name": "Ruínas Arcanas",
+    "x": 60,
+    "y": 46,
+    "desc": "O nome esquecido",
+    "icon": "star"
+  },
+  {
+    "id": "vale.pedra",
+    "name": "Pedreira",
+    "x": 72,
+    "y": 24,
+    "desc": "Pedras e minério",
+    "icon": "rock"
+  },
+  {
+    "id": "vale.acampa",
+    "name": "Acampamento",
+    "x": 59,
+    "y": 18,
+    "desc": "Perigo e tesouro",
+    "icon": "swords"
+  },
+  {
+    "id": "vale.roca",
+    "name": "Roça da Colina",
+    "x": 30,
+    "y": 21,
+    "desc": "Colheita e entregas",
+    "icon": "wheat"
+  }
+]

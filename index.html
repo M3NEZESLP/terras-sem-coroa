@@ -1,126 +1,27 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#14110f" />
-    <title>Terras Sem Coroa</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%2314110f%22/%3E%3Cpath d=%22M3 11h10l-1-6-3 3-1-4-1 4-3-3z%22 fill=%22%23d9a441%22/%3E%3C/svg%3E" />
-    <style>
-      :root {
-        --bg: #14110f;
-        --panel: rgba(24, 20, 17, 0.88);
-        --line: #4a3f33;
-        --text: #efe6d8;
-        --muted: #b3a690;
-        --accent: #d9a441;
-      }
-      * { box-sizing: border-box; }
-      html, body {
-        margin: 0;
-        height: 100%;
-        background: var(--bg);
-        color: var(--text);
-        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-        overflow: hidden;
-        overscroll-behavior: none;
-        touch-action: none;
-        -webkit-user-select: none;
-        user-select: none;
-      }
-      #game { position: fixed; inset: 0; }
-      #hud {
-        position: fixed;
-        top: env(safe-area-inset-top, 0);
-        left: 0;
-        right: 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
-        padding: 8px;
-        background: var(--panel);
-        border-bottom: 1px solid var(--line);
-        pointer-events: auto;
-      }
-      #hud button {
-        min-width: 48px;
-        min-height: 44px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #2a231d;
-        color: var(--text);
-        font-size: 15px;
-        font-weight: 600;
-      }
-      #hud button.active { background: var(--accent); color: #1b140c; border-color: var(--accent); }
-      #hud .group { display: flex; gap: 6px; }
-      #clock { flex: 1; min-width: 120px; font-size: 13px; color: var(--muted); text-align: center; font-variant-numeric: tabular-nums; }
-      #intent {
-        position: fixed;
-        left: 8px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0));
-        padding: 6px 10px;
-        border-radius: 8px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        font-size: 13px;
-        color: var(--muted);
-      }
-      #version {
-        position: fixed;
-        right: 8px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0));
-        font-size: 11px;
-        color: var(--muted);
-        opacity: 0.8;
-      }
-      #toast {
-        position: fixed;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        max-width: 85vw;
-        padding: 12px 16px;
-        border-radius: 10px;
-        background: var(--panel);
-        border: 1px solid var(--accent);
-        font-size: 15px;
-        text-align: center;
-        opacity: 0;
-        transition: opacity 0.2s;
-        pointer-events: none;
-      }
-      #toast.show { opacity: 1; }
-      #creator { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto; touch-action: pan-y; padding-bottom: 90px; }
-      #creator .cr-head { padding: 12px 14px 4px; }
-      #creator h1 { font-size: 20px; margin: 0; }
-      #creator p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-      #creator .cr-preview { display: block; width: 100%; max-width: 420px; margin: 6px auto; border-radius: 10px; }
-      #creator .cr-sec { padding: 4px 12px; }
-      #creator .cr-lbl { font-size: 12px; color: var(--muted); margin: 6px 2px; }
-      #creator .cr-row { display: flex; flex-wrap: wrap; gap: 6px; }
-      #creator button { min-height: 42px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #2a231d; color: var(--text); font-size: 14px; font-weight: 600; }
-      #creator button.on { background: var(--accent); color: #1b140c; border-color: var(--accent); }
-      #creator button:disabled { opacity: 0.35; }
-      #creator button.sw { width: 42px; padding: 0; border-radius: 50%; border: 2px solid var(--line); }
-      #creator button.sw.on { border: 3px solid var(--text); outline: 2px solid var(--accent); }
-      #creator .cr-foot { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0)); background: var(--panel); border-top: 1px solid var(--line); }
-      #creator .cr-foot button { flex: 1; min-height: 48px; font-size: 16px; }
-      #creator .cr-name { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: #1e1915; color: var(--text); font-size: 16px; }
-      #creator .cr-class { flex-basis: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: #221c17; border: 1px solid var(--line); font-size: 13px; line-height: 1.45; color: var(--text); }
-      #creator .cr-note { font-size: 12px; color: var(--accent); }
-      #creator .cr-start { background: var(--accent) !important; color: #1b140c !important; border-color: var(--accent) !important; }
-      #fatal { padding: 24px; white-space: pre-wrap; font-family: monospace; font-size: 13px; }
-    </style>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no"
+    />
+    <meta name="theme-color" content="#0c2729" />
+    <title>Terras Sem Coroa • O caminho do Ipê</title>
+    <link rel="preload" as="image" href="./vale.png" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffbf42' d='M4 10l10 9 6-14 6 14 10-9-4 21H8z'/%3E%3C/svg%3E"
+    />
   </head>
   <body>
-    <div id="game"></div>
-    <div id="hud"></div>
-    <div id="intent"></div>
-    <div id="version"></div>
-    <div id="toast"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <div id="play" hidden>
+      <canvas id="world" aria-label="Vale dos Exilados"></canvas>
+      <div id="hud"></div>
+    </div>
+    <div id="home"></div>
+    <div id="veil" hidden></div>
+    <div id="toast" role="status" hidden></div>
+    <script type="module" src="/src/atlas.ts"></script>
   </body>
 </html>
